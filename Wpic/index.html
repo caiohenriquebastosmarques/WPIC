@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wpic - Capture e Compartilhe</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body class="bg-gray-50 font-sans antialiased">
+
+    <div id="app-container" class="w-full h-screen flex flex-col">
+        <header class="bg-white border-b border-gray-200 p-4 z-20 flex justify-between items-center">
+            <div class="flex items-center">
+                <i data-feather="map-pin" class="text-blue-600"></i>
+                <h1 class="text-2xl font-bold text-gray-800 ml-2">WPIC</h1>
+            </div>
+            <p class="text-gray-500 hidden sm:block">Capture momentos no mapa</p>
+        </header>
+        <main class="flex-grow flex flex-col md:flex-row relative overflow-hidden">
+            <div id="map" class="flex-grow h-1/2 md:h-full order-2 md:order-1"></div>
+            <div id="camera-panel"
+                class="w-full md:w-96 bg-white p-6 shadow-lg z-10 order-1 md:order-2 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-semibold mb-4 text-gray-700">Adicionar Nova Foto</h2>
+                    <div id="media-container"
+                        class="relative w-full aspect-video bg-black rounded-lg overflow-hidden mb-4 flex items-center justify-center">
+                        <video id="video" class="w-full h-full object-cover" autoplay playsinline></video>
+                        <canvas id="canvas" class="hidden w-full h-full object-cover"></canvas>
+                        <div id="camera-permission-message" class="text-white text-center p-4 hidden">
+                            <p>Por favor, permita o acesso à câmera para continuar.</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-600 text-sm font-bold mb-2">Sua Localização</label>
+                        <p id="locationStatus" class="text-gray-500 text-sm">Obtendo sua localização...</p>
+                    </div>
+                </div>
+                <div id="actions" class="mt-auto">
+                    <button id="captureBtn"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center disabled:bg-gray-400">
+                        <i data-feather="camera" class="mr-2"></i>
+                        <span>Tirar Foto</span>
+                    </button>
+                    <div id="post-actions" class="hidden grid grid-cols-2 gap-4">
+                        <button id="retakeBtn"
+                            class="w-full bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                            <i data-feather="refresh-cw" class="mr-2"></i>
+                            <span>Tirar Outra</span>
+                        </button>
+                        <button id="submitBtn"
+                            class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                            <i data-feather="send" class="mr-2"></i>
+                            <span>Postar Foto</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <div id="status-modal"
+            class="fixed top-5 right-5 bg-white shadow-lg rounded-lg p-4 z-50 transition-transform translate-x-full duration-500">
+            <p id="status-message" class="text-gray-800"></p>
+        </div>
+
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+
+</html>

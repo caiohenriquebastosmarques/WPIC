@@ -1,0 +1,101 @@
+/* Importando uma fonte moderna do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Aplicando a fonte e melhorando a renderização do texto */
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Estilo para garantir que o mapa ocupe o espaço corretamente */
+#map {
+    height: 100%;
+    width: 100%;
+    z-index: 5;
+}
+
+/* Removemos o estilo do popup, pois não é mais o foco principal */
+
+/* NOVO: Estilo para os cards de foto no mapa */
+.leaflet-div-icon-custom {
+    background: transparent;
+    border: none;
+}
+
+.photo-card-marker {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    padding: 8px;
+    text-align: center;
+    width: 150px; /* Deve corresponder ao iconSize no JS */
+    transition: transform 0.2s ease-in-out;
+    border: 1px solid #e2e8f0;
+    overflow: hidden; /* CORREÇÃO: Esconde o conteúdo que transborda */
+}
+
+.photo-card-marker:hover {
+    transform: scale(1.05) translateY(-5px);
+    z-index: 1000 !important; /* Garante que o card fique por cima dos outros */
+}
+
+.photo-card-marker img {
+    width: 100%;
+    height: 100px; /* Altura fixa para a imagem dentro do card */
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.photo-card-marker p {
+    margin: 0;
+    font-size: 11px;
+    color: #333;
+    line-height: 1.2;
+}
+
+
+/* Animação de carregamento para o botão de postar */
+#submitBtn.loading {
+    position: relative;
+    color: transparent !important;
+}
+
+#submitBtn.loading > * {
+    visibility: hidden;
+}
+
+#submitBtn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    margin-left: -12px;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Estilo para o modal de notificação */
+#status-modal.show {
+    transform: translateX(0);
+}
+
+#status-modal.success {
+    border-left: 4px solid #48bb78; /* Verde */
+}
+
+#status-modal.error {
+    border-left: 4px solid #f56565; /* Vermelho */
+}
